@@ -1,0 +1,593 @@
+<!-- Ye HTML5 document ko declare karta hai -->
+<!DOCTYPE html>
+
+<!-- Ye poora webpage ka root element hai -->
+<html lang="en">
+
+<!-- Head section start -->
+<head>
+
+    <!-- Character encoding set karta hai -->
+    <meta charset="UTF-8">
+
+    <!-- Mobile responsive view ke liye -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Browser tab ka title -->
+    <title>Hassan Shahzad | CV Website</title>
+
+    <!-- CSS start -->
+    <style>
+
+        /* Global reset aur smooth scrolling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        /* Body ki base styling */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: radial-gradient(circle at top, #ffffff 0%, #f6f1e8 35%, #ede4d8 100%);
+            color: #2c2c2c;
+            line-height: 1.6;
+        }
+
+        /* Main page wrapper */
+        .container {
+            width: min(1100px, calc(100% - 24px));
+            margin: 24px auto;
+            background: #ffffff;
+            border: 1px solid #e6dccf;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Top navigation bar */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #eee3d6;
+            padding: 14px 22px;
+        }
+
+        /* Navigation list */
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        /* Navigation links */
+        .nav a {
+            text-decoration: none;
+            color: #3f4b66;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            transition: 0.25s ease;
+        }
+
+        /* Nav hover effect */
+        .nav a:hover {
+            background: #f0e7da;
+            color: #5a4632;
+        }
+
+        /* Hero section */
+        .hero {
+            background: linear-gradient(135deg, #5a4632, #3f4b66);
+            color: white;
+            padding: 54px 24px;
+        }
+
+        /* Hero layout */
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 130px 1fr;
+            gap: 24px;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Profile circle */
+        .avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        /* Avatar image */
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Hero text wrapper */
+        .hero-text h1 {
+            font-size: clamp(2.1rem, 4vw, 3.2rem);
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Hero subtitle */
+        .hero-text p {
+            font-size: 18px;
+            opacity: 0.94;
+            max-width: 640px;
+        }
+
+        /* Main content area */
+        main {
+            display: grid;
+            gap: 0;
+        }
+
+        /* Common section styling */
+        .section {
+            padding: 30px 32px;
+            border-bottom: 1px solid #eee3d6;
+        }
+
+        /* Section heading */
+        .section h2 {
+            color: #1f2a44;
+            font-size: 26px;
+            margin-bottom: 14px;
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Underline accent for headings */
+        .section h2::after {
+            content: "";
+            display: block;
+            width: 52px;
+            height: 3px;
+            margin-top: 8px;
+            background: #5a4632;
+            border-radius: 999px;
+        }
+
+        /* Paragraph styling */
+        .section p {
+            font-size: 16px;
+            color: #333;
+        }
+
+        /* About section layout */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.9fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        /* Side note box */
+        .note-card {
+            background: #faf7f2;
+            border: 1px solid #eadfce;
+            border-radius: 16px;
+            padding: 18px;
+        }
+
+        /* Education list */
+        .timeline {
+            list-style: none;
+            display: grid;
+            gap: 14px;
+            margin-top: 8px;
+        }
+
+        /* Timeline item box */
+        .timeline li {
+            background: #faf7f2;
+            border: 1px solid #eadfce;
+            border-left: 5px solid #5a4632;
+            border-radius: 14px;
+            padding: 16px 16px 16px 18px;
+        }
+
+        /* Timeline title */
+        .timeline strong {
+            display: block;
+            color: #5a4632;
+            margin-bottom: 4px;
+            font-size: 16px;
+        }
+
+        /* Skills grid */
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 12px;
+            list-style: none;
+        }
+
+        /* Skill badge */
+        .skills li {
+            background: #f0e7da;
+            color: #5a4632;
+            padding: 12px 14px;
+            border-radius: 14px;
+            text-align: center;
+            font-weight: 700;
+            border: 1px solid #e4d6c2;
+            transition: 0.25s ease;
+        }
+
+        /* Skill hover effect */
+        .skills li:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(90, 70, 50, 0.12);
+        }
+
+        /* Projects grid */
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        /* Project card */
+        .project-card {
+            background: #faf7f2;
+            border: 1px solid #eadfce;
+            border-radius: 16px;
+            padding: 18px;
+            transition: 0.25s ease;
+        }
+
+        /* Project hover effect */
+        .project-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Project title */
+        .project-card h3 {
+            color: #5a4632;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        /* Project description */
+        .project-card p {
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        /* Project link */
+        .project-card a {
+            text-decoration: none;
+            color: #3f4b66;
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        /* Project link hover */
+        .project-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Contact layout */
+        .contact-box {
+            display: grid;
+            grid-template-columns: 1.2fr auto;
+            gap: 20px;
+            align-items: center;
+            background: linear-gradient(180deg, #fff, #faf7f2);
+            border: 1px solid #eadfce;
+            border-radius: 18px;
+            padding: 22px;
+        }
+
+        /* Contact text */
+        .contact-text {
+            font-size: 16px;
+            color: #333;
+        }
+
+        /* WhatsApp button */
+        .whatsapp-btn {
+            display: inline-block;
+            background: #5a4632;
+            color: #fff;
+            text-decoration: none;
+            padding: 13px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            transition: 0.25s ease;
+            white-space: nowrap;
+        }
+
+        /* WhatsApp hover */
+        .whatsapp-btn:hover {
+            background: #128c7e;
+            transform: translateY(-1px);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 16px;
+            background: #faf7f2;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Responsive for tablet and mobile */
+        @media (max-width: 900px) {
+
+            /* Hero content stack hota hai */
+            .hero-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+                justify-items: center;
+            }
+
+            /* About section stack hota hai */
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Skills grid ko adjust karta hai */
+            .skills {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            /* Projects cards ko 2 columns banata hai */
+            .projects {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            /* Contact section stack hota hai */
+            .contact-box {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        /* Responsive for small phones */
+        @media (max-width: 600px) {
+
+            /* Container margin reduce karta hai */
+            .container {
+                width: calc(100% - 16px);
+                margin: 8px auto;
+                border-radius: 16px;
+            }
+
+            /* Hero padding kam karta hai */
+            .hero {
+                padding: 40px 18px;
+            }
+
+            /* Avatar size chota karta hai */
+            .avatar {
+                width: 100px;
+                height: 100px;
+            }
+
+            /* Section padding mobile ke liye adjust karta hai */
+            .section {
+                padding: 22px 18px;
+            }
+
+            /* Section heading choti hoti hai */
+            .section h2 {
+                font-size: 22px;
+            }
+
+            /* Skills ko 2 columns banata hai */
+            .skills {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            /* Projects ko single column banata hai */
+            .projects {
+                grid-template-columns: 1fr;
+            }
+
+            /* Nav gap kam karta hai */
+            .nav {
+                gap: 10px;
+            }
+
+            /* Hero text size optimize karta hai */
+            .hero-text p {
+                font-size: 16px;
+            }
+        }
+
+    </style>
+    <!-- CSS end -->
+
+</head>
+<!-- Head section end -->
+
+<!-- Body start -->
+<body>
+
+    <!-- Main page container start -->
+    <div class="container">
+
+        <!-- Top navigation start -->
+        <div class="topbar">
+            <ul class="nav">
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <!-- Top navigation end -->
+
+        <!-- Hero section start -->
+        <header class="hero">
+            <div class="hero-inner">
+
+                <!-- Profile image circle -->
+                <div class="avatar">
+                    <img src="WhatsApp Image 2026-04-07 at 6.25.21 PM.jpeg" alt="Hassan Shahzad">
+                </div>
+
+                <!-- Hero text block -->
+                <div class="hero-text">
+                    <h1>Hassan Shahzad</h1>
+                    <p>Full Stack Developer</p>
+                </div>
+
+            </div>
+        </header>
+        <!-- Hero section end -->
+
+        <!-- Main content start -->
+        <main>
+
+            <!-- About Me section start -->
+            <section class="section" id="about">
+                <h2>About Me</h2>
+                <div class="about-grid">
+                    <div>
+                        <p>
+                            I am a Full Stack Developer. My goal is to build websites for freelance clients
+                            with clean structure, strong UI, and responsive design.
+                        </p>
+                    </div>
+                    <div class="note-card">
+                        <p>
+                            I like building practical web projects that solve real problems and look professional.
+                        </p>
+                    </div>
+                </div>
+            </section>
+            <!-- About Me section end -->
+
+            <!-- Education section start -->
+            <section class="section" id="education">
+                <h2>Education</h2>
+                <ul class="timeline">
+                    <li>
+                        <strong>Software Engineering Diploma (Aptech)</strong>
+                        <span>Focused on web development, programming, and software fundamentals.</span>
+                    </li>
+                    <li>
+                        <strong>Matric Science - Biology Group</strong>
+                        <span>Completed secondary education with science background.</span>
+                    </li>
+                    <li>
+                        <strong>Intermediate (ICOM / ICS)</strong>
+                        <span>Continued academic learning with computer-oriented subjects.</span>
+                    </li>
+                </ul>
+            </section>
+            <!-- Education section end -->
+
+            <!-- Skills section start -->
+            <section class="section" id="skills">
+                <h2>Skills</h2>
+                <ul class="skills">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                    <li>React</li>
+                    <li>Python</li>
+                </ul>
+            </section>
+            <!-- Skills section end -->
+
+            <!-- Projects section start -->
+            <section class="section" id="projects">
+                <h2>Projects</h2>
+
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <h3>Hotel Management System (React)</h3>
+                    <p>
+                        Developed a basic web application using React.js.
+                        Practiced component-based structure and user interface design.
+                    </p>
+                    <a href="https://github.com/HassanShahzad1294/MERN-Hotel_Management_System.git" target="_blank">
+                        GitHub Repository
+                    </a>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <h3>Simple Calculator (Python)</h3>
+                    <p>
+                        Built a Python program to perform basic arithmetic operations like addition, subtraction,
+                        multiplication, and division.
+                    </p>
+                    <a href="https://github.com/HassanShahzad1294/python-project.git" target="_blank">
+                        GitHub Repository
+                    </a>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <h3>To-Do List (Python)</h3>
+                    <p>
+                        Built a simple Python program to manage tasks with add, view, and delete options.
+                        Learned list handling, loops, and input validation.
+                    </p>
+                    <a href="https://github.com/HassanShahzad1294/python-projects-02.git" target="_blank">
+                        GitHub Repository
+                    </a>
+                </div>
+            </section>
+            <!-- Projects section end -->
+
+            <!-- Contact section start -->
+            <section class="section" id="contact">
+                <h2>Contact</h2>
+
+                <!-- Contact box start -->
+                <div class="contact-box">
+                    <p class="contact-text">
+                        You can contact me on WhatsApp for website work and freelance projects.
+                    </p>
+                    <a class="whatsapp-btn" href="https://wa.me/923333372204" target="_blank">
+                        WhatsApp Me
+                    </a>
+                </div>
+                <!-- Contact box end -->
+            </section>
+            <!-- Contact section end -->
+
+        </main>
+        <!-- Main content end -->
+
+        <!-- Footer start -->
+        <div class="footer">
+            © 2026 Hassan
+        </div>
+        <!-- Footer end -->
+
+    </div>
+    <!-- Main page container end -->
+
+</body>
+<!-- Body end -->
+
+</html>
